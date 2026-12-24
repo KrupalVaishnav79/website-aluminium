@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Leaf, MessageCircle, Sun } from 'lucide-react';
-import Hero3DShowcase from '../components/Hero3DShowcase';
 import AluminiumElementCard from '../components/AluminiumElementCard';
 import ScrollProgressChrome from '../components/ScrollProgressChrome';
 import { LIFECYCLE_STAGES, SCRAP_GRADES } from '../data/recyclingData';
@@ -35,13 +34,9 @@ export default function HomePage() {
     <div className="page-enter">
       <ScrollProgressChrome />
 
-      {/* 00 · HERO (Centered 3D Ingot + Giant Editorial Serif Title) */}
+      {/* 00 · HERO (Clean Editorial Serif Title) */}
       <section id="ch-hero" className="idx-hero">
         <div className="container idx-hero-inner">
-          <div className="idx-hero-3d-wrap">
-            <Hero3DShowcase />
-          </div>
-
           <div className="idx-hero-title-wrap">
             <div className="mono idx-hero-kicker">NECTAR SOLUTIONS LLP · INDIA</div>
             <h1 className="idx-hero-serif">Aluminium</h1>
