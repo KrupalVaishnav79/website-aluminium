@@ -46,19 +46,25 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  /* User's brushed-aluminium metallic background */
-  background-color: #d6dbe0;
+  /* Pure CSS multi-shade diagonal metallic silver gradient */
+  background-color: #c8cdd3;
   background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(255, 255, 255, 0.45) 0%, transparent 50%),
     linear-gradient(
-      125deg,
-      rgba(255, 255, 255, 0.28) 0%,
-      rgba(226, 232, 238, 0.14) 48%,
-      rgba(255, 255, 255, 0.32) 100%
-    ),
-    url('/images/brushed-metal-bg.jpg');
-  background-size: cover;
-  background-position: center;
+      135deg,
+      #8b929a 0%,
+      #b9bfc6 14%,
+      #eef1f4 26%,
+      #c5cbd1 39%,
+      #8e959d 54%,
+      #b7bec5 68%,
+      #f2f4f7 82%,
+      #9ca3ab 94%,
+      #b8bfc6 100%
+    );
   background-attachment: fixed;
+  min-height: 100vh;
 }
 
 @media (max-width: 768px) {
@@ -953,11 +959,66 @@ textarea {
   }
 }
 
+.nav-link.active {
+  color: var(--ink-primary);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.page-enter {
+  animation: fadeUpPage 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fadeUpPage {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .two-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .values-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal,
+  .page-enter {
     opacity: 1;
     transform: none;
     transition: none;
+    animation: none;
   }
   .marquee-track {
     animation: none;

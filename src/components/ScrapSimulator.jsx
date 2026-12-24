@@ -32,7 +32,7 @@ export default function ScrapSimulator({ onSelectBatch }) {
   return (
     <section id="simulator" className="section">
       <div className="container">
-        <div className="section-header reveal">
+        <div className="section-header">
           <span className="eyebrow">Interactive Yield &amp; Impact Simulator</span>
           <h2 className="section-title">
             Calculate your scrap-to-ingot recovery in real time
@@ -43,7 +43,7 @@ export default function ScrapSimulator({ onSelectBatch }) {
           </p>
         </div>
 
-        <div className="metal-panel simulator-panel reveal">
+        <div className="metal-panel simulator-panel">
           <div className="simulator-grid">
             <div>
               <div style={{ marginBottom: '1.5rem' }}>

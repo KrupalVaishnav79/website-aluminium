@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 
 const NAV_ITEMS = [
-  { label: 'Process', href: '#process' },
-  { label: 'Scrap Grades', href: '#grades' },
-  { label: 'Yield Calculator', href: '#simulator' },
-  { label: 'Facility', href: '#facility' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'About & Vision', to: '/about' },
+  { label: 'Process & Facility', to: '/process' },
+  { label: 'Grades & Calculator', to: '/grades' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
@@ -15,7 +16,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <a href="#top" className="brand" aria-label="NECTAR SOLUTIONS LLP Home">
+        <Link to="/" className="brand" aria-label="NECTAR SOLUTIONS LLP Home">
           <div className="brand-mark" aria-hidden="true">
             NS
           </div>
@@ -23,21 +24,26 @@ export default function Navbar() {
             <span className="brand-name">NECTAR SOLUTIONS LLP</span>
             <span className="brand-tag">Aluminium Scrap &amp; Recycling</span>
           </div>
-        </a>
+        </Link>
 
         <nav className="nav-links" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} className="nav-link">
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+            >
               {item.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
         <div className="nav-actions">
-          <a href="#contact" className="btn btn-primary desktop-only" id="nav-pickup-btn">
+          <Link to="/contact" className="btn btn-primary desktop-only" id="nav-pickup-btn">
             Schedule Pickup
             <ArrowUpRight size={16} />
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -54,23 +60,24 @@ export default function Navbar() {
       {menuOpen && (
         <div className="mobile-drawer">
           {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
               onClick={() => setMenuOpen(false)}
             >
               {item.label}
-            </a>
+            </NavLink>
           ))}
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
             className="btn btn-primary"
             style={{ marginTop: '0.35rem' }}
             onClick={() => setMenuOpen(false)}
           >
             Schedule Scrap Pickup
             <ArrowUpRight size={16} />
-          </a>
+          </Link>
         </div>
       )}
     </header>
