@@ -1,0 +1,130 @@
+export const LIFECYCLE_STAGES = [
+  {
+    id: 'collection',
+    step: '01',
+    title: 'Doorstep Scrap Collection & Weighbridge',
+    shortDesc: 'Dedicated fleet pickup from factories, extrusion plants, and dealers with digital weighbridge slips.',
+    fullDesc:
+      'NECTAR SOLUTIONS LLP dispatches GPS-tracked collection vehicles directly to your plant or yard. Every load is weighed on calibrated electronic weighbridges with instant digital documentation and transparent grade grading.',
+    metrics: ['24–48 hr Pan-India Pickup', 'Digital Weighbridge Slip', 'Zero Middlemen'],
+    image: '/images/scrap-collection.jpg',
+    imageAlt: 'Compressed aluminium scrap bales and sorted extrusion offcuts at NECTAR SOLUTIONS LLP yard',
+  },
+  {
+    id: 'sorting',
+    step: '02',
+    title: 'Eddy-Current & Spectro Sorting',
+    shortDesc: 'Precision alloy segregation, de-coating, and magnetic separation for maximum purity.',
+    fullDesc:
+      'Incoming scrap undergoes multi-stage eddy-current separation, magnetic ferrous removal, and handheld XRF / OES spectrometer verification so 6063, ADC12, and EC-grade aluminium never cross-contaminate.',
+    metrics: ['99.4% Alloy Purity', 'OES Spectro Verified', 'Moisture & Oil Pre-Clean'],
+    image: '/images/scrap-collection.jpg',
+    imageAlt: 'Sorted industrial aluminium profiles and baled scrap ready for smelting',
+  },
+  {
+    id: 'smelting',
+    step: '03',
+    title: 'Induction Smelting & Degassing',
+    shortDesc: 'Energy-efficient induction furnaces with rotary degassing and ceramic foam filtration.',
+    fullDesc:
+      'Sorted scrap is melted in low-emission induction furnaces using 95% less energy than primary bauxite smelting. Rotary argon degassing and flux refining remove hydrogen porosity and oxides.',
+    metrics: ['95% Energy Saved', 'Argon Rotary Degassing', 'Low-Dross Recovery'],
+    image: '/images/furnace-smelting.jpg',
+    imageAlt: 'Molten silver aluminium pouring from induction furnace into ingot casting molds',
+  },
+  {
+    id: 'casting',
+    step: '04',
+    title: 'Certified Ingot & Billet Dispatch',
+    shortDesc: 'Spectro-certified ADC12, LM6, and 6063 billets delivered to die-casters and extruders.',
+    fullDesc:
+      'Every heat is cast into uniform ingots or homogenized extrusion billets, stamped with heat-batch traceability, and accompanied by a chemical composition certificate before dispatch.',
+    metrics: ['ADC12 / LM6 / 6063', 'Heat-Wise Lab Report', 'Just-in-Time Delivery'],
+    image: '/images/alloy-billets.jpg',
+    imageAlt: 'Precision recycled aluminium alloy billets, extruded profiles, and rolled sheets',
+  },
+];
+
+export const SCRAP_GRADES = [
+  {
+    id: 'extrusion-6063',
+    code: 'ISRI: TATA / TOTO',
+    name: '6063 Extrusion Offcuts',
+    yieldPct: 94.5,
+    co2PerKg: 11.4,
+    outputAlloy: '6063 / 6061 Billets',
+    turnaround: '24 Hours',
+    description: 'Clean anodized or mill-finish architectural window & profile offcuts free of iron attachments.',
+  },
+  {
+    id: 'cast-tense',
+    code: 'ISRI: TENSE',
+    name: 'Cast Aluminium & Auto Parts',
+    yieldPct: 89.0,
+    co2PerKg: 10.7,
+    outputAlloy: 'ADC12 / LM24 Ingots',
+    turnaround: '36 Hours',
+    description: 'Engine blocks, gearbox housings, alloy wheels, and industrial die-castings.',
+  },
+  {
+    id: 'ec-wire',
+    code: 'ISRI: TALON',
+    name: 'EC Grade Cable & Wire',
+    yieldPct: 96.8,
+    co2PerKg: 11.8,
+    outputAlloy: 'EC Ingots & De-ox',
+    turnaround: '24 Hours',
+    description: 'Unalloyed electrical conductor wire, ACSR stripped strands, and busbar scrap.',
+  },
+  {
+    id: 'taint-tabor',
+    code: 'ISRI: TAINT TABOR',
+    name: 'Mixed Sheet & Utensil Scrap',
+    yieldPct: 87.5,
+    co2PerKg: 10.2,
+    outputAlloy: 'LM6 / Commercial Ingots',
+    turnaround: '48 Hours',
+    description: 'Clean old rolled sheet, cookware, lithographic plates, and fabrication punchings.',
+  },
+  {
+    id: 'ubc-cans',
+    code: 'ISRI: TALDON',
+    name: 'UBC Beverage Cans (Baled)',
+    yieldPct: 85.0,
+    co2PerKg: 9.8,
+    outputAlloy: '3004 / 3104 Can Stock',
+    turnaround: '48 Hours',
+    description: 'High-density baled used beverage cans processed through our thermal de-coating line.',
+  },
+  {
+    id: 'turnings-borings',
+    code: 'ISRI: TELIC',
+    name: 'CNC Turnings & Borings',
+    yieldPct: 82.0,
+    co2PerKg: 9.4,
+    outputAlloy: 'Foundry Master Alloys',
+    turnaround: '48 Hours',
+    description: 'Machining chips & shavings briquetted and centrifuged to recover cutting coolants.',
+  },
+];
+
+export const FACILITY_HIGHLIGHTS = [
+  {
+    title: 'High-Capacity Scrap Yard & Baling',
+    tag: 'Collection Hub',
+    desc: 'Organized bay segregation with hydraulic balers and 60-ton electronic weighbridge.',
+    image: '/images/scrap-collection.jpg',
+  },
+  {
+    title: 'Automated Induction Melting Line',
+    tag: 'Smelting & Refining',
+    desc: 'Closed-hood fume extraction and automated ingot conveyor casting for consistent grain structure.',
+    image: '/images/furnace-smelting.jpg',
+  },
+  {
+    title: 'Spectro-Verified Billets & Ingots',
+    tag: 'Quality Dispatch',
+    desc: 'Every batch tested on Optical Emission Spectrometer for Fe, Si, Cu, Mg, and Zn tolerances.',
+    image: '/images/alloy-billets.jpg',
+  },
+];
