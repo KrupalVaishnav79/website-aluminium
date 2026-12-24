@@ -115,7 +115,7 @@ export default function ProcessPage() {
 
           <div style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
             <Link to="/grades" className="btn btn-primary">
-              Calculate Your Batch Yield
+              View Material Grades &amp; Alloys
               <ArrowRight size={17} />
             </Link>
           </div>

@@ -3,8 +3,8 @@ import {
   ArrowRight,
   Compass,
   Factory,
-  Gauge,
-  Recycle,
+  Layers,
+  MessageCircle,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -37,12 +37,12 @@ export default function HomePage() {
             </p>
 
             <div className="hero-cta-row">
-              <Link to="/contact" className="btn btn-primary" id="hero-quote-btn">
-                Schedule Material Pickup
+              <Link to="/process" className="btn btn-primary" id="hero-process-btn">
+                Explore Our Process
                 <ArrowRight size={17} />
               </Link>
-              <Link to="/grades" className="btn btn-secondary" id="hero-sim-btn">
-                Try Yield Calculator
+              <Link to="/about" className="btn btn-secondary" id="hero-about-btn">
+                About &amp; Vision
               </Link>
             </div>
 
@@ -56,8 +56,8 @@ export default function HomePage() {
                 <div className="stat-label">Annual Recycling Capacity</div>
               </div>
               <div className="stat-box">
-                <div className="stat-value">24–48 hr</div>
-                <div className="stat-label">Doorstep Pickup</div>
+                <div className="stat-value">99.4%</div>
+                <div className="stat-label">OES Alloy Purity</div>
               </div>
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function HomePage() {
             </h2>
             <p className="section-subtitle">
               Navigate our dedicated divisions—from corporate vision and plant infrastructure
-              to live scrap-to-ingot yield calculation.
+              to certified aluminium material grades.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export default function HomePage() {
               </div>
               <h3 style={{ fontSize: '1.25rem' }}>4-Stage Recycling &amp; Facility</h3>
               <p style={{ fontSize: '0.93rem', flexGrow: 1 }}>
-                Explore how we collect, spectro-sort, smelt, and cast aluminium scrap into
+                Explore how we collect, spectro-sort, smelt, and cast aluminium waste into
                 certified ADC12, LM6, and 6063 billets.
               </p>
               <Link
@@ -167,13 +167,13 @@ export default function HomePage() {
 
             <article className="metal-card grade-card">
               <div className="grade-top">
-                <span className="grade-code">03 / GRADES &amp; CALC</span>
-                <Gauge size={20} color="#0A0D10" />
+                <span className="grade-code">03 / GRADES</span>
+                <Layers size={20} color="#0A0D10" />
               </div>
-              <h3 style={{ fontSize: '1.25rem' }}>Scrap Grades &amp; Yield Simulator</h3>
+              <h3 style={{ fontSize: '1.25rem' }}>Material Grades &amp; Alloys</h3>
               <p style={{ fontSize: '0.93rem', flexGrow: 1 }}>
-                Browse accepted ISRI aluminium scrap grades and calculate real-time molten metal
-                recovery and CO₂ savings for your batch.
+                Browse accepted ISRI aluminium grades, recovery specifications, and the certified
+                output alloys we manufacture.
               </p>
               <Link
                 to="/grades"
@@ -186,7 +186,7 @@ export default function HomePage() {
                   marginTop: '0.5rem',
                 }}
               >
-                Open Calculator <ArrowRight size={15} />
+                View Grades <ArrowRight size={15} />
               </Link>
             </article>
           </div>
@@ -208,16 +208,21 @@ export default function HomePage() {
             }}
           >
             <div style={{ maxWidth: '620px' }}>
-              <span className="eyebrow">Ready to Sell Scrap or Source Ingots?</span>
+              <span className="eyebrow">Connect With NECTAR SOLUTIONS LLP</span>
               <h2 className="section-title" style={{ marginTop: '0.5rem', fontSize: 'clamp(1.5rem, 2.8vw, 2.2rem)' }}>
-                Get LME-linked spot pricing and 24–48 hr pickup
+                Partner with us for industrial aluminium recycling &amp; alloy supply
               </h2>
             </div>
-            <Link to="/contact" className="btn btn-primary">
-              <Recycle size={18} />
-              Book Pickup Slot
+            <a
+              href="https://wa.me/919904708976?text=Hello%20NECTAR%20SOLUTIONS%20LLP%2C%20I%20would%20like%20to%20connect."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary"
+            >
+              <MessageCircle size={18} />
+              Chat on WhatsApp
               <ArrowRight size={16} />
-            </Link>
+            </a>
           </div>
         </div>
       </section>

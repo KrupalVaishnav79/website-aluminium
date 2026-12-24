@@ -1,40 +1,27 @@
-import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useState } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
   Factory,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
   Recycle,
-  Truck,
+  ShieldCheck,
 } from 'lucide-react';
 import { SCRAP_GRADES } from '../data/recyclingData';
 
 export default function ContactPage() {
-  const location = useLocation();
   const [submitted, setSubmitted] = useState(false);
   const [formState, setFormState] = useState({
     company: '',
     contactName: '',
     phone: '',
     city: '',
-    scrapType: `${SCRAP_GRADES[0].name} (${SCRAP_GRADES[0].code})`,
-    weightKg: '5000',
+    materialType: `${SCRAP_GRADES[0].name} (${SCRAP_GRADES[0].code})`,
     notes: '',
   });
-
-  useEffect(() => {
-    if (location.state?.gradeName || location.state?.weightKg) {
-      setFormState((prev) => ({
-        ...prev,
-        scrapType: location.state.gradeName || prev.scrapType,
-        weightKg: location.state.weightKg ? String(location.state.weightKg) : prev.weightKg,
-      }));
-      setSubmitted(false);
-    }
-  }, [location.state]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -48,23 +35,23 @@ export default function ContactPage() {
           <div className="metal-panel simulator-panel">
             <div className="contact-grid">
               <div>
-                <span className="eyebrow">Partner With Us</span>
+                <span className="eyebrow">Contact Us</span>
                 <h1 className="section-title" style={{ marginTop: '0.6rem', marginBottom: '1rem' }}>
-                  Schedule a Material Pickup or Request Alloy Supply
+                  Connect With NECTAR SOLUTIONS LLP
                 </h1>
                 <p style={{ marginBottom: '1.75rem' }}>
-                  Share your approximate aluminium grade, tonnage, and plant location. Our logistics
-                  desk confirms pickup slots and live LME-linked pricing within 2 business hours.
+                  Reach out to our team for industrial aluminium recycling partnerships, alloy
+                  ingot supply, or business inquiries.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                    <Truck size={20} />
-                    <span>Dedicated Hydraulic &amp; Open-Body Fleet (1 MT – 30 MT)</span>
-                  </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                     <Factory size={20} />
                     <span>Direct Mill &amp; Die-Caster Supply Contracts</span>
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                    <ShieldCheck size={20} />
+                    <span>OES Spectro-Certified ADC12, LM6 &amp; 6063 Alloys</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
                     <Recycle size={20} />
@@ -79,8 +66,8 @@ export default function ContactPage() {
                     borderTop: '1px solid rgba(10,13,16,0.12)',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '0.65rem',
-                    fontSize: '0.92rem',
+                    gap: '0.75rem',
+                    fontSize: '0.94rem',
                     fontWeight: 600,
                   }}
                 >
@@ -90,13 +77,24 @@ export default function ContactPage() {
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <Phone size={17} />
-                    <span>+91 98765 43210</span>
+                    <a href="tel:+919904708976">+91 99047 08976</a>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                     <Mail size={17} />
                     <span>trade@nectarsolutionsllp.com</span>
                   </div>
                 </div>
+
+                <a
+                  href="https://wa.me/919904708976?text=Hello%20NECTAR%20SOLUTIONS%20LLP%2C%20I%20would%20like%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  style={{ marginTop: '1.5rem' }}
+                >
+                  <MessageCircle size={18} />
+                  Message on WhatsApp
+                </a>
               </div>
 
               <div>
@@ -116,23 +114,19 @@ export default function ContactPage() {
                       style={{ marginInline: 'auto', marginBottom: '0.85rem' }}
                     />
                     <h2 style={{ fontSize: '1.45rem', marginBottom: '0.5rem' }}>
-                      Pickup Request Logged
+                      Inquiry Received
                     </h2>
                     <p style={{ marginBottom: '1.25rem' }}>
-                      Thank you, <strong>{formState.contactName || 'Partner'}</strong>. Our
-                      procurement team at <strong>NECTAR SOLUTIONS LLP</strong> has received your
-                      request for{' '}
-                      <strong>
-                        {Number(formState.weightKg).toLocaleString('en-IN')} kg
-                      </strong>{' '}
-                      of <strong>{formState.scrapType}</strong>.
+                      Thank you, <strong>{formState.contactName || 'Partner'}</strong>. Our team at{' '}
+                      <strong>NECTAR SOLUTIONS LLP</strong> will get back to you shortly regarding{' '}
+                      <strong>{formState.materialType}</strong>.
                     </p>
                     <button
                       type="button"
                       className="btn btn-secondary"
                       onClick={() => setSubmitted(false)}
                     >
-                      Submit Another Batch
+                      Send Another Message
                     </button>
                   </div>
                 ) : (
@@ -182,7 +176,7 @@ export default function ContactPage() {
                           type="tel"
                           required
                           className="field-input"
-                          placeholder="+91 98XXX XXXXX"
+                          placeholder="+91 99XXX XXXXX"
                           value={formState.phone}
                           onChange={(e) =>
                             setFormState({ ...formState, phone: e.target.value })
@@ -191,7 +185,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <label htmlFor="city" className="field-label">
-                          Pickup City / GIDC
+                          City / Industrial Area
                         </label>
                         <input
                           id="city"
@@ -207,53 +201,38 @@ export default function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="form-grid-2">
-                      <div>
-                        <label htmlFor="scrapType" className="field-label">
-                          Aluminium Grade
-                        </label>
-                        <select
-                          id="scrapType"
-                          className="field-input"
-                          value={formState.scrapType}
-                          onChange={(e) =>
-                            setFormState({ ...formState, scrapType: e.target.value })
-                          }
-                        >
-                          {SCRAP_GRADES.map((g) => (
-                            <option key={g.id} value={`${g.name} (${g.code})`}>
-                              {g.name} ({g.code})
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label htmlFor="weightKg" className="field-label">
-                          Estimated Weight (kg)
-                        </label>
-                        <input
-                          id="weightKg"
-                          type="number"
-                          min={100}
-                          required
-                          className="field-input"
-                          value={formState.weightKg}
-                          onChange={(e) =>
-                            setFormState({ ...formState, weightKg: e.target.value })
-                          }
-                        />
-                      </div>
+                    <div>
+                      <label htmlFor="materialType" className="field-label">
+                        Aluminium Grade / Inquiry Type
+                      </label>
+                      <select
+                        id="materialType"
+                        className="field-input"
+                        value={formState.materialType}
+                        onChange={(e) =>
+                          setFormState({ ...formState, materialType: e.target.value })
+                        }
+                      >
+                        {SCRAP_GRADES.map((g) => (
+                          <option key={g.id} value={`${g.name} (${g.code})`}>
+                            {g.name} ({g.code})
+                          </option>
+                        ))}
+                        <option value="Certified Alloy Ingots / Billets Supply">
+                          Certified Alloy Ingots / Billets Supply
+                        </option>
+                      </select>
                     </div>
 
                     <div>
                       <label htmlFor="notes" className="field-label">
-                        Additional Notes (Optional)
+                        Message (Optional)
                       </label>
                       <textarea
                         id="notes"
-                        rows={3}
+                        rows={4}
                         className="field-input"
-                        placeholder="Mention baled/loose condition, loading crane availability, or alloy requirement..."
+                        placeholder="Share your requirements or questions..."
                         value={formState.notes}
                         onChange={(e) =>
                           setFormState({ ...formState, notes: e.target.value })
@@ -261,8 +240,8 @@ export default function ContactPage() {
                       />
                     </div>
 
-                    <button type="submit" id="submit-pickup-btn" className="btn btn-primary">
-                      Request Live Rate &amp; Pickup Slot
+                    <button type="submit" id="submit-inquiry-btn" className="btn btn-primary">
+                      Send Inquiry
                       <ArrowRight size={17} />
                     </button>
                   </form>

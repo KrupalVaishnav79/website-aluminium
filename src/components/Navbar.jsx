@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'About & Vision', to: '/about' },
   { label: 'Process & Facility', to: '/process' },
-  { label: 'Grades & Calculator', to: '/grades' },
+  { label: 'Material Grades', to: '/grades' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -40,11 +40,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-actions">
-          <Link to="/contact" className="btn btn-primary desktop-only" id="nav-pickup-btn">
-            Schedule Pickup
-            <ArrowUpRight size={16} />
-          </Link>
-
           <button
             type="button"
             className="mobile-menu-btn"
@@ -69,15 +64,6 @@ export default function Navbar() {
               {item.label}
             </NavLink>
           ))}
-          <Link
-            to="/contact"
-            className="btn btn-primary"
-            style={{ marginTop: '0.35rem' }}
-            onClick={() => setMenuOpen(false)}
-          >
-            Schedule Scrap Pickup
-            <ArrowUpRight size={16} />
-          </Link>
         </div>
       )}
     </header>

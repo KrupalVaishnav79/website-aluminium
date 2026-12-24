@@ -1,29 +1,21 @@
-import { useNavigate } from 'react-router-dom';
-import ScrapSimulator from '../components/ScrapSimulator';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { SCRAP_GRADES } from '../data/recyclingData';
 
 export default function GradesPage() {
-  const navigate = useNavigate();
-
-  const handleLockBatch = ({ gradeName, weightKg }) => {
-    navigate('/contact', {
-      state: { gradeName, weightKg },
-    });
-  };
-
   return (
     <div className="page-enter">
-      {/* ACCEPTED SCRAP GRADES MATRIX */}
+      {/* ACCEPTED MATERIAL GRADES MATRIX */}
       <section className="section">
         <div className="container">
           <div className="section-header">
             <span className="eyebrow">Material Grades We Collect</span>
             <h1 className="section-title">
-              Transparent grading &amp; competitive spot rates
+              Transparent grading &amp; certified alloy output
             </h1>
             <p className="section-subtitle">
-              We procure all industrial and commercial aluminium grades with instant digital
-              weighbridge settlement.
+              We procure industrial and commercial aluminium grades with digital weighbridge
+              documentation and spectro-verified refining.
             </p>
           </div>
 
@@ -33,7 +25,7 @@ export default function GradesPage() {
                 <div className="grade-top">
                   <span className="grade-code">{grade.code}</span>
                   <span className="mono" style={{ fontSize: '0.82rem', fontWeight: 700 }}>
-                    ~{grade.yieldPct}% Yield
+                    {grade.turnaround}
                   </span>
                 </div>
                 <h2 style={{ fontSize: '1.22rem' }}>{grade.name}</h2>
@@ -51,36 +43,30 @@ export default function GradesPage() {
                   <span style={{ fontSize: '0.82rem', fontWeight: 600 }}>
                     Output: {grade.outputAlloy}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleLockBatch({
-                        gradeName: `${grade.name} (${grade.code})`,
-                        weightKg: 5000,
-                      })
-                    }
+                  <Link
+                    to="/contact"
                     style={{
-                      background: 'none',
-                      border: 'none',
-                      padding: 0,
-                      cursor: 'pointer',
                       fontSize: '0.84rem',
                       fontWeight: 700,
                       textDecoration: 'underline',
                       textUnderlineOffset: '3px',
                     }}
                   >
-                    Sell Batch →
-                  </button>
+                    Inquire →
+                  </Link>
                 </div>
               </article>
             ))}
           </div>
+
+          <div style={{ marginTop: '2.5rem', display: 'flex', justifyContent: 'center' }}>
+            <Link to="/contact" className="btn btn-primary">
+              Contact Our Trade Desk
+              <ArrowRight size={17} />
+            </Link>
+          </div>
         </div>
       </section>
-
-      {/* UNIQUE INTERACTIVE YIELD & CARBON SIMULATOR */}
-      <ScrapSimulator onSelectBatch={handleLockBatch} />
     </div>
   );
 }

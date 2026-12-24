@@ -8,6 +8,7 @@ import {
   useLocation,
 } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import WhatsAppButton from './components/WhatsAppButton';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ProcessPage from './pages/ProcessPage';
@@ -37,7 +38,7 @@ function Footer() {
           <Link to="/">Home</Link>
           <Link to="/about">About &amp; Vision</Link>
           <Link to="/process">Process</Link>
-          <Link to="/grades">Grades &amp; Calculator</Link>
+          <Link to="/grades">Material Grades</Link>
           <Link to="/contact">Contact</Link>
         </div>
 
@@ -65,6 +66,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <WhatsAppButton />
     </BrowserRouter>
   );
 }
