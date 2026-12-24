@@ -1,31 +1,15 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  ArrowRight,
-  Compass,
-  Factory,
-  Layers,
-  Leaf,
-  MessageCircle,
-  ShieldCheck,
-  Sun,
-} from 'lucide-react';
-import AluminiumElementCard from '../components/AluminiumElementCard';
-import VerticalChapterNav from '../components/VerticalChapterNav';
+import { ArrowDown, ArrowRight, Leaf, MessageCircle, Sun } from 'lucide-react';
 import Hero3DShowcase from '../components/Hero3DShowcase';
-
-const MARQUEE_ITEMS = [
-  '100% GREEN SOLAR POWER',
-  'CLOSE TO ZERO CARBON EMISSIONS',
-  '6063 EXTRUSION OFFCUTS',
-  'ADC12 DIE-CAST INGOTS',
-  'EC GRADE WIRE & CABLE',
-  'LM6 / LM24 CERTIFIED ALLOYS',
-  'SUSTAINING THE RECYCLABLE ECOSYSTEM',
-  'DIGITAL WEIGHBRIDGE & OES LAB',
-];
+import AluminiumElementCard from '../components/AluminiumElementCard';
+import ScrollProgressChrome from '../components/ScrollProgressChrome';
+import { LIFECYCLE_STAGES, SCRAP_GRADES } from '../data/recyclingData';
 
 export default function HomePage() {
+  const [activeStageIdx, setActiveStageIdx] = useState(0);
+  const [activeGradeIdx, setActiveGradeIdx] = useState(0);
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -44,85 +28,108 @@ export default function HomePage() {
     return () => observer.disconnect();
   }, []);
 
+  const activeStage = LIFECYCLE_STAGES[activeStageIdx];
+  const activeGrade = SCRAP_GRADES[activeGradeIdx];
+
   return (
     <div className="page-enter">
-      <VerticalChapterNav />
+      <ScrollProgressChrome />
 
-      {/* 01 · OVERVIEW HERO */}
-      <section id="sec-overview" className="hero">
-        <div className="container hero-grid">
-          <div className="editorial-slide is-visible">
-            <span className="eyebrow">01 · NECTAR SOLUTIONS LLP</span>
-            <h1 className="hero-title">
-              Converting Aluminium Waste Into Precision Ingots.
-            </h1>
-            <p className="hero-desc">
-              We are converting aluminium waste into certified aluminium ingots using{' '}
-              <strong>100% green solar power</strong>—achieving close to{' '}
-              <strong>zero carbon emissions</strong> while sustaining a circular, recyclable
-              ecosystem.
-            </p>
-
-            <div className="hero-cta-row">
-              <Link to="/process" className="btn btn-primary" id="hero-process-btn">
-                Explore Our Process
-                <ArrowRight size={17} />
-              </Link>
-              <Link to="/about" className="btn btn-secondary" id="hero-about-btn">
-                About &amp; Vision
-              </Link>
-            </div>
-
-            <div className="hero-stats">
-              <div className="stat-box">
-                <div className="stat-value">100%</div>
-                <div className="stat-label">Green Solar Powered</div>
-              </div>
-              <div className="stat-box">
-                <div className="stat-value">12,000+ MT</div>
-                <div className="stat-label">Annual Recycling Capacity</div>
-              </div>
-              <div className="stat-box">
-                <div className="stat-value">~0 CO₂</div>
-                <div className="stat-label">Near-Zero Carbon Aim</div>
-              </div>
-            </div>
+      {/* 00 · HERO (Centered 3D Ingot + Giant Editorial Serif Title) */}
+      <section id="ch-hero" className="idx-hero">
+        <div className="container idx-hero-inner">
+          <div className="idx-hero-3d-wrap">
+            <Hero3DShowcase />
           </div>
 
-          <div className="hero-visual editorial-slide is-visible">
-            <Hero3DShowcase />
+          <div className="idx-hero-title-wrap">
+            <div className="mono idx-hero-kicker">NECTAR SOLUTIONS LLP · INDIA</div>
+            <h1 className="idx-hero-serif">Aluminium</h1>
+            <p className="idx-hero-sub">
+              100% Green Solar-Powered Aluminium Recycling &amp; Certified Ingot Manufacturing
+            </p>
+          </div>
+
+          <a href="#ch-process" className="idx-scroll-cue">
+            <span>SCROLL TO DISCOVER</span>
+            <ArrowDown size={15} />
+          </a>
+        </div>
+      </section>
+
+      {/* 01 · PROCESS (Mixed Headline + 50/50 Split Hairline Selector) */}
+      <section id="ch-process" className="idx-chapter">
+        <div className="container">
+          <div className="idx-mixed-headline editorial-slide">
+            <span className="idx-title-outline">PRECISION</span>
+            <span className="idx-title-connector">AND</span>
+            <span className="idx-title-serif">SUSTAINABLE</span>
+            <span className="idx-title-outline">RECYCLING</span>
+          </div>
+
+          <div className="idx-split-panel editorial-slide">
+            <div className="idx-split-dark">
+              <img
+                key={activeStage.id}
+                src={activeStage.image}
+                alt={activeStage.imageAlt}
+                className="idx-split-img"
+              />
+              <div className="idx-split-dark-caption">
+                <span className="mono" style={{ fontSize: '0.72rem', opacity: 0.7 }}>
+                  STAGE {activeStage.step} / 04
+                </span>
+                <p style={{ color: '#ffffff', fontSize: '0.96rem', marginTop: '0.35rem' }}>
+                  {activeStage.fullDesc}
+                </p>
+              </div>
+            </div>
+
+            <div className="idx-split-light">
+              <div className="mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4B5563' }}>
+                01 / 06 · 4-STAGE CLOSED LOOP
+              </div>
+              <h2 style={{ fontSize: 'clamp(1.65rem, 2.8vw, 2.35rem)', marginTop: '0.45rem', marginBottom: '1.5rem' }}>
+                From industrial waste to spectro-certified ingots
+              </h2>
+
+              <div className="idx-hairline-list" role="tablist" aria-label="Recycling stages">
+                {LIFECYCLE_STAGES.map((stage, idx) => (
+                  <button
+                    key={stage.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeStageIdx === idx}
+                    className={`idx-hairline-item ${activeStageIdx === idx ? 'active' : ''}`}
+                    onClick={() => setActiveStageIdx(idx)}
+                  >
+                    <span className="mono idx-hairline-num">{stage.step}</span>
+                    <span className="idx-hairline-title">{stage.title}</span>
+                    <ArrowRight size={16} className="idx-hairline-arrow" />
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* MARQUEE TICKER */}
-      <div className="marquee-wrap" aria-label="Accepted grades and capabilities">
-        <div className="marquee-track">
-          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-            <span className="marquee-item" key={`${item}-${idx}`}>
-              <span className="marquee-dot" aria-hidden="true" />
-              {item}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* 02 · 100% GREEN SOLAR POWER & ZERO CARBON MISSION */}
-      <section id="sec-solar" className="section" style={{ paddingBottom: '1rem' }}>
+      {/* 02 · 100% GREEN SOLAR POWER & ZERO CARBON AIM */}
+      <section id="ch-solar" className="idx-chapter">
         <div className="container">
           <div className="metal-panel green-solar-banner editorial-slide">
             <div>
-              <span className="eyebrow">02 · 100% Green Solar &amp; Zero-Carbon Aim</span>
+              <span className="eyebrow">02 / 06 · 100% GREEN SOLAR POWER</span>
               <h2
                 className="section-title"
-                style={{ fontSize: 'clamp(1.55rem, 3vw, 2.35rem)', marginTop: '0.6rem', marginBottom: '0.85rem' }}
+                style={{ fontSize: 'clamp(1.6rem, 3.1vw, 2.5rem)', marginTop: '0.65rem', marginBottom: '0.9rem' }}
               >
                 We are converting Aluminium Waste into Aluminium Ingots with 100% Green Solar Power.
               </h2>
-              <p style={{ fontSize: '1.02rem', lineHeight: 1.7 }}>
+              <p style={{ fontSize: '1.04rem', lineHeight: 1.7 }}>
                 <strong>Our aim is to get close to zero carbon emissions</strong> while sustaining
-                the recyclable aluminium ecosystem—replacing fossil-heavy primary smelting with
-                clean solar-powered induction refining.
+                the recyclable aluminium ecosystem—achieving 95% energy savings compared to primary
+                bauxite smelting.
               </p>
             </div>
 
@@ -131,14 +138,14 @@ export default function HomePage() {
                 <Sun size={22} color="#B45309" style={{ marginBottom: '0.45rem' }} />
                 <div className="al-fact-val">100% Solar</div>
                 <div className="al-fact-key" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
-                  Clean Renewable Energy
+                  Clean Renewable Power
                 </div>
               </div>
               <div className="al-fact-box">
                 <Leaf size={22} color="#047857" style={{ marginBottom: '0.45rem' }} />
                 <div className="al-fact-val">Near-Zero</div>
                 <div className="al-fact-key" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
-                  Carbon Emission Goal
+                  Carbon Emission Aim
                 </div>
               </div>
             </div>
@@ -146,179 +153,188 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 03 · INTERACTIVE PERIODIC TABLE: 13 Al ALUMINIUM PLAYGROUND */}
-      <section id="sec-element" className="section">
+      {/* 03 · INTERACTIVE ELEMENT 13 Al + ALLOY CUSTOMIZER */}
+      <section id="ch-customizer" className="idx-chapter">
         <div className="container">
-          <div className="section-header editorial-slide">
-            <span className="eyebrow">03 · Interactive Element · Periodic Table</span>
-            <h2 className="section-title">
-              Play with Element 13 — Aluminium (Al)
-            </h2>
-            <p className="section-subtitle">
-              Tap or hover over the brushed-metal <strong>13 Al</strong> Periodic Table tile below
-              to explore its atomic properties, 100% solar recycling advantage, and ingot alloys.
-            </p>
+          <div className="idx-mixed-headline editorial-slide">
+            <span className="idx-title-serif">ELEMENT 13</span>
+            <span className="idx-title-connector">·</span>
+            <span className="idx-title-outline">ALLOYS</span>
           </div>
 
-          <div className="metal-panel simulator-panel editorial-slide">
+          <div className="metal-panel simulator-panel editorial-slide" style={{ marginBottom: '2rem' }}>
             <AluminiumElementCard />
+          </div>
+
+          {/* Interactive Alloy / Grade Selector inspired by #cr1 customizer */}
+          <div className="idx-split-panel editorial-slide">
+            <div className="idx-split-light">
+              <div className="mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4B5563' }}>
+                03 / 06 · INTERACTIVE ALLOY SELECTOR
+              </div>
+              <h3 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.5rem)', marginTop: '0.5rem' }}>
+                {activeGrade.name}
+              </h3>
+              <p style={{ marginTop: '0.75rem', fontSize: '0.98rem' }}>
+                {activeGrade.description}
+              </p>
+
+              <div className="idx-alloy-specs">
+                <div>
+                  <span className="mono idx-spec-k">ISRI CODE</span>
+                  <div className="idx-spec-v">{activeGrade.code}</div>
+                </div>
+                <div>
+                  <span className="mono idx-spec-k">OUTPUT ALLOY</span>
+                  <div className="idx-spec-v">{activeGrade.outputAlloy}</div>
+                </div>
+                <div>
+                  <span className="mono idx-spec-k">RECOVERY YIELD</span>
+                  <div className="idx-spec-v">{activeGrade.yieldPct}%</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="idx-split-dark" style={{ padding: 'clamp(1.5rem, 3vw, 2.5rem)', justifyContent: 'space-between' }}>
+              <div>
+                <div className="mono" style={{ fontSize: '0.75rem', opacity: 0.7, marginBottom: '1rem' }}>
+                  SELECT FEEDSTOCK GRADE ({activeGradeIdx + 1} / {SCRAP_GRADES.length})
+                </div>
+                <div className="idx-swatch-grid">
+                  {SCRAP_GRADES.map((g, idx) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      className={`idx-swatch-btn ${activeGradeIdx === idx ? 'active' : ''}`}
+                      onClick={() => setActiveGradeIdx(idx)}
+                    >
+                      <span className="mono" style={{ fontSize: '0.7rem', opacity: 0.75 }}>
+                        0{idx + 1}
+                      </span>
+                      <span>{g.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <Link
+                to="/grades"
+                className="btn btn-secondary"
+                style={{ alignSelf: 'flex-start', marginTop: '1.5rem' }}
+              >
+                Explore All Grades
+                <ArrowRight size={16} />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 04 · EXPLORE DIVISIONS */}
-      <section id="sec-story" className="section" style={{ paddingTop: '1rem' }}>
+      {/* 04 · VISION & MISSION 50/50 SPLIT */}
+      <section id="ch-vision" className="idx-chapter">
+        <div className="container">
+          <div className="two-col-grid editorial-slide">
+            <article className="idx-vision-dark">
+              <div className="mono" style={{ fontSize: '0.75rem', opacity: 0.75, marginBottom: '0.75rem' }}>
+                04 / 06 · OUR VISION
+              </div>
+              <h2 className="idx-serif-sub">
+                India’s Most Trusted Closed-Loop Aluminium Partner
+              </h2>
+              <p style={{ color: 'rgba(255,255,255,0.82)', marginTop: '1rem', lineHeight: 1.7 }}>
+                Building a zero-waste industrial metal ecosystem where every tonne of recyclable
+                aluminium is recovered, refined with 100% solar energy, and returned to
+                manufacturing with full chemical traceability.
+              </p>
+            </article>
+
+            <article className="metal-panel" style={{ padding: 'clamp(1.75rem, 3.5vw, 2.75rem)' }}>
+              <div className="mono" style={{ fontSize: '0.75rem', fontWeight: 700, color: '#4B5563', marginBottom: '0.75rem' }}>
+                04 / 06 · OUR MISSION
+              </div>
+              <h2 className="idx-serif-sub" style={{ color: '#0A0D10' }}>
+                Speed, Purity &amp; Fair Value in Every Batch
+              </h2>
+              <p style={{ marginTop: '1rem', lineHeight: 1.7 }}>
+                Delivering 24–48 hour doorstep material collection, transparent digital weighbridge
+                settlements, and spectro-verified ADC12, LM6, and 6063 alloys for modern industry.
+              </p>
+              <Link to="/about" className="btn btn-primary" style={{ marginTop: '1.5rem' }}>
+                Discover Our Company
+                <ArrowRight size={16} />
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 05 · SPECIFICATIONS & QUALITY GRID (#sp3 style) */}
+      <section id="ch-specs" className="idx-chapter">
         <div className="container">
           <div className="section-header editorial-slide">
-            <span className="eyebrow">04 · Explore NECTAR SOLUTIONS LLP</span>
-            <h2 className="section-title">
-              End-to-end circular aluminium ecosystem
-            </h2>
-            <p className="section-subtitle">
-              Navigate our dedicated divisions—from corporate vision and plant infrastructure
-              to certified aluminium material grades.
-            </p>
+            <span className="eyebrow">05 / 06 · SPECIFICATIONS &amp; QUALITY</span>
+            <h2 className="section-title">Process &amp; Metallurgical Certifications</h2>
           </div>
 
           <div className="facility-grid editorial-slide">
             <article className="metal-card grade-card">
-              <div className="grade-top">
-                <span className="grade-code">01 / ABOUT</span>
-                <Compass size={20} color="#0A0D10" />
-              </div>
-              <h3 style={{ fontSize: '1.25rem' }}>About Us, Vision &amp; Mission</h3>
-              <p style={{ fontSize: '0.93rem', flexGrow: 1 }}>
-                Discover our commitment to zero-landfill industrial metallurgy, our leadership
-                values, and our long-term sustainability roadmap.
+              <span className="grade-code">SPECTRO LAB</span>
+              <h3 style={{ fontSize: '1.25rem' }}>OES Chemical Verification</h3>
+              <p style={{ fontSize: '0.93rem' }}>
+                Every molten heat is tested on Optical Emission Spectrometers for Si, Fe, Cu, Mg,
+                and Zn tolerances before ingot casting.
               </p>
-              <Link
-                to="/about"
-                style={{
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  marginTop: '0.5rem',
-                }}
-              >
-                Read Our Story <ArrowRight size={15} />
-              </Link>
             </article>
-
             <article className="metal-card grade-card">
-              <div className="grade-top">
-                <span className="grade-code">02 / PROCESS</span>
-                <Factory size={20} color="#0A0D10" />
-              </div>
-              <h3 style={{ fontSize: '1.25rem' }}>4-Stage Recycling &amp; Facility</h3>
-              <p style={{ fontSize: '0.93rem', flexGrow: 1 }}>
-                Explore how we collect, spectro-sort, smelt, and cast aluminium waste into
-                certified ADC12, LM6, and 6063 billets.
+              <span className="grade-code">TRACEABILITY</span>
+              <h3 style={{ fontSize: '1.25rem' }}>Digital Weighbridge &amp; Heat Batch</h3>
+              <p style={{ fontSize: '0.93rem' }}>
+                100% digital weighbridge slips, GST-compliant invoicing, and stamped heat-batch
+                traceability on every dispatched bundle.
               </p>
-              <Link
-                to="/process"
-                style={{
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  marginTop: '0.5rem',
-                }}
-              >
-                Explore Process <ArrowRight size={15} />
-              </Link>
             </article>
-
             <article className="metal-card grade-card">
-              <div className="grade-top">
-                <span className="grade-code">03 / GRADES</span>
-                <Layers size={20} color="#0A0D10" />
-              </div>
-              <h3 style={{ fontSize: '1.25rem' }}>Material Grades &amp; Alloys</h3>
-              <p style={{ fontSize: '0.93rem', flexGrow: 1 }}>
-                Browse accepted ISRI aluminium grades, recovery specifications, and the certified
-                output alloys we manufacture.
+              <span className="grade-code">COMPLIANCE</span>
+              <h3 style={{ fontSize: '1.25rem' }}>EPR &amp; Green Solar Standards</h3>
+              <p style={{ fontSize: '0.93rem' }}>
+                100% solar-powered induction refining supporting OEM Extended Producer
+                Responsibility (EPR) and Scope-3 carbon reduction.
               </p>
-              <Link
-                to="/grades"
-                style={{
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.35rem',
-                  marginTop: '0.5rem',
-                }}
-              >
-                View Grades <ArrowRight size={15} />
-              </Link>
-            </article>
-          </div>
-
-          <div className="facility-grid editorial-slide" style={{ marginTop: '2rem' }}>
-            <article className="metal-card facility-card">
-              <div className="facility-img">
-                <img src="/images/scrap-collection.jpg" alt="Sorted aluminium feedstock and baling yard" />
-              </div>
-              <div className="facility-body">
-                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>COLLECTION HUB</span>
-                <h3 style={{ fontSize: '1.12rem' }}>Organized Sorting &amp; Baling</h3>
-              </div>
-            </article>
-            <article className="metal-card facility-card">
-              <div className="facility-img">
-                <img src="/images/furnace-smelting.jpg" alt="Solar-powered induction smelting and casting line" />
-              </div>
-              <div className="facility-body">
-                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>100% SOLAR SMELTING</span>
-                <h3 style={{ fontSize: '1.12rem' }}>Induction Melting &amp; Refining</h3>
-              </div>
-            </article>
-            <article className="metal-card facility-card">
-              <div className="facility-img">
-                <img src="/images/alloy-billets.jpg" alt="Spectro-certified aluminium billets and ingots" />
-              </div>
-              <div className="facility-body">
-                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>QUALITY DISPATCH</span>
-                <h3 style={{ fontSize: '1.12rem' }}>Certified Ingots &amp; Billets</h3>
-              </div>
             </article>
           </div>
         </div>
       </section>
 
-      {/* BOTTOM CTA */}
-      <section className="section" style={{ paddingTop: 0 }}>
+      {/* 06 · CONTACT US (#co0 style) */}
+      <section id="ch-contact" className="idx-chapter" style={{ paddingBottom: 'clamp(3.5rem, 6vw, 5.5rem)' }}>
         <div className="container">
-          <div
-            className="metal-panel editorial-slide"
-            style={{
-              padding: 'clamp(1.75rem, 4vw, 3rem)',
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1.5rem',
-            }}
-          >
-            <div style={{ maxWidth: '620px' }}>
-              <span className="eyebrow">Connect With NECTAR SOLUTIONS LLP</span>
-              <h2 className="section-title" style={{ marginTop: '0.5rem', fontSize: 'clamp(1.5rem, 2.8vw, 2.2rem)' }}>
-                Partner with us for solar-powered aluminium recycling &amp; ingot supply
-              </h2>
+          <div className="metal-panel simulator-panel editorial-slide">
+            <div className="idx-mixed-headline" style={{ marginBottom: '1.25rem' }}>
+              <span className="idx-title-outline">CONTACT</span>
+              <span className="idx-title-serif">US</span>
             </div>
-            <a
-              href="https://wa.me/919904708976?text=Hello%20NECTAR%20SOLUTIONS%20LLP%2C%20I%20would%20like%20to%20connect."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary"
-            >
-              <MessageCircle size={18} />
-              Chat on WhatsApp
-              <ArrowRight size={16} />
-            </a>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '1.5rem' }}>
+              <p style={{ maxWidth: '58ch', fontSize: '1.05rem' }}>
+                Partner with <strong>NECTAR SOLUTIONS LLP</strong> for industrial aluminium waste
+                collection, solar-refined alloy ingots, and extrusion billets.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
+                <Link to="/contact" className="btn btn-primary">
+                  Get in Touch
+                  <ArrowRight size={16} />
+                </Link>
+                <a
+                  href="https://wa.me/919904708976?text=Hello%20NECTAR%20SOLUTIONS%20LLP%2C%20I%20would%20like%20to%20connect."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary"
+                >
+                  <MessageCircle size={17} />
+                  WhatsApp +91 99047 08976
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
