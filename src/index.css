@@ -1657,6 +1657,49 @@ textarea {
   transform: translateY(0);
 }
 
+/* Interactive 3D Hero Stage */
+.hero-3d-stage {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(218, 224, 232, 0.65) 55%,
+    rgba(165, 174, 184, 0.55) 100%
+  );
+  box-shadow: var(--shadow-elevated);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.hero-3d-stage:active {
+  cursor: grabbing;
+}
+
+@media (min-width: 768px) {
+  .hero-3d-stage {
+    height: 430px;
+  }
+}
+
+.hero-3d-badge {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--border-machined);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .page-enter {

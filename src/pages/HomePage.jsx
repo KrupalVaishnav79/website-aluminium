@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import AluminiumElementCard from '../components/AluminiumElementCard';
 import VerticalChapterNav from '../components/VerticalChapterNav';
+import Hero3DShowcase from '../components/Hero3DShowcase';
 
 const MARQUEE_ITEMS = [
   '100% GREEN SOLAR POWER',
@@ -89,27 +90,7 @@ export default function HomePage() {
           </div>
 
           <div className="hero-visual editorial-slide is-visible">
-            <div className="hero-image-frame">
-              <img
-                src="/images/hero-ingots.jpg"
-                alt="Recycled silver aluminium ingots and extrusion billets stacked at NECTAR SOLUTIONS LLP"
-              />
-            </div>
-
-            <div className="hero-float-card">
-              <div>
-                <div
-                  className="mono"
-                  style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4B5563' }}
-                >
-                  100% SOLAR REFINING
-                </div>
-                <div style={{ fontWeight: 700, fontSize: '1rem', color: '#0A0D10' }}>
-                  OES Spectro-Tested ADC12, LM6 &amp; 6063 Ingots
-                </div>
-              </div>
-              <ShieldCheck size={28} color="#0A0D10" />
-            </div>
+            <Hero3DShowcase />
           </div>
         </div>
       </section>
