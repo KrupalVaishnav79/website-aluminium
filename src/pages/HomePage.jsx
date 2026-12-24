@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -10,6 +11,7 @@ import {
   Sun,
 } from 'lucide-react';
 import AluminiumElementCard from '../components/AluminiumElementCard';
+import VerticalChapterNav from '../components/VerticalChapterNav';
 
 const MARQUEE_ITEMS = [
   '100% GREEN SOLAR POWER',
@@ -23,13 +25,33 @@ const MARQUEE_ITEMS = [
 ];
 
 export default function HomePage() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const els = document.querySelectorAll('.editorial-slide');
+    els.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="page-enter">
-      {/* HERO SECTION */}
-      <section className="hero">
+      <VerticalChapterNav />
+
+      {/* 01 · OVERVIEW HERO */}
+      <section id="sec-overview" className="hero">
         <div className="container hero-grid">
-          <div>
-            <span className="eyebrow">NECTAR SOLUTIONS LLP</span>
+          <div className="editorial-slide is-visible">
+            <span className="eyebrow">01 · NECTAR SOLUTIONS LLP</span>
             <h1 className="hero-title">
               Converting Aluminium Waste Into Precision Ingots.
             </h1>
@@ -66,7 +88,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="hero-visual">
+          <div className="hero-visual editorial-slide is-visible">
             <div className="hero-image-frame">
               <img
                 src="/images/hero-ingots.jpg"
@@ -104,12 +126,12 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* HIGHLIGHT: 100% GREEN SOLAR POWER & ZERO CARBON MISSION */}
-      <section className="section" style={{ paddingBottom: '1rem' }}>
+      {/* 02 · 100% GREEN SOLAR POWER & ZERO CARBON MISSION */}
+      <section id="sec-solar" className="section" style={{ paddingBottom: '1rem' }}>
         <div className="container">
-          <div className="metal-panel green-solar-banner">
+          <div className="metal-panel green-solar-banner editorial-slide">
             <div>
-              <span className="eyebrow">100% Green Solar &amp; Zero-Carbon Aim</span>
+              <span className="eyebrow">02 · 100% Green Solar &amp; Zero-Carbon Aim</span>
               <h2
                 className="section-title"
                 style={{ fontSize: 'clamp(1.55rem, 3vw, 2.35rem)', marginTop: '0.6rem', marginBottom: '0.85rem' }}
@@ -143,11 +165,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* INTERACTIVE PERIODIC TABLE: 13 Al ALUMINIUM PLAYGROUND */}
-      <section className="section">
+      {/* 03 · INTERACTIVE PERIODIC TABLE: 13 Al ALUMINIUM PLAYGROUND */}
+      <section id="sec-element" className="section">
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Interactive Element · Periodic Table</span>
+          <div className="section-header editorial-slide">
+            <span className="eyebrow">03 · Interactive Element · Periodic Table</span>
             <h2 className="section-title">
               Play with Element 13 — Aluminium (Al)
             </h2>
@@ -157,17 +179,17 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="metal-panel simulator-panel">
+          <div className="metal-panel simulator-panel editorial-slide">
             <AluminiumElementCard />
           </div>
         </div>
       </section>
 
-      {/* EXPLORE PAGES OVERVIEW */}
-      <section className="section" style={{ paddingTop: '1rem' }}>
+      {/* 04 · EXPLORE DIVISIONS */}
+      <section id="sec-story" className="section" style={{ paddingTop: '1rem' }}>
         <div className="container">
-          <div className="section-header">
-            <span className="eyebrow">Explore NECTAR SOLUTIONS LLP</span>
+          <div className="section-header editorial-slide">
+            <span className="eyebrow">04 · Explore NECTAR SOLUTIONS LLP</span>
             <h2 className="section-title">
               End-to-end circular aluminium ecosystem
             </h2>
@@ -177,7 +199,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="facility-grid">
+          <div className="facility-grid editorial-slide">
             <article className="metal-card grade-card">
               <div className="grade-top">
                 <span className="grade-code">01 / ABOUT</span>
@@ -260,7 +282,7 @@ export default function HomePage() {
       <section className="section" style={{ paddingTop: 0 }}>
         <div className="container">
           <div
-            className="metal-panel"
+            className="metal-panel editorial-slide"
             style={{
               padding: 'clamp(1.75rem, 4vw, 3rem)',
               display: 'flex',
