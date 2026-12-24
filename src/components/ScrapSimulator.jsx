@@ -35,10 +35,10 @@ export default function ScrapSimulator({ onSelectBatch }) {
         <div className="section-header">
           <span className="eyebrow">Interactive Yield &amp; Impact Simulator</span>
           <h2 className="section-title">
-            Calculate your scrap-to-ingot recovery in real time
+            Calculate your metal-to-ingot recovery in real time
           </h2>
           <p className="section-subtitle">
-            Select your aluminium scrap grade and batch weight to estimate molten metal recovery,
+            Select your aluminium feedstock grade and batch weight to estimate molten metal recovery,
             CO₂ savings, and target alloy output before scheduling a pickup.
           </p>
         </div>
@@ -47,8 +47,8 @@ export default function ScrapSimulator({ onSelectBatch }) {
           <div className="simulator-grid">
             <div>
               <div style={{ marginBottom: '1.5rem' }}>
-                <span className="field-label">1. Choose Scrap Grade</span>
-                <div className="grade-pills" role="radiogroup" aria-label="Aluminium scrap grade">
+                <span className="field-label">1. Choose Aluminium Grade</span>
+                <div className="grade-pills" role="radiogroup" aria-label="Aluminium feedstock grade">
                   {SCRAP_GRADES.map((grade) => (
                     <button
                       key={grade.id}

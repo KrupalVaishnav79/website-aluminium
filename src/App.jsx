@@ -29,7 +29,7 @@ function Footer() {
         <div>
           <div className="brand-name">NECTAR SOLUTIONS LLP</div>
           <p style={{ fontSize: '0.86rem', color: '#4B5563' }}>
-            Industrial Aluminium Scrap Collection, Refining &amp; Certified Ingot Supply.
+            Industrial Aluminium Recovery, Refining &amp; Certified Ingot Supply.
           </p>
         </div>
 

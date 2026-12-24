@@ -22,7 +22,7 @@ export default function Navbar() {
           </div>
           <div className="brand-text">
             <span className="brand-name">NECTAR SOLUTIONS LLP</span>
-            <span className="brand-tag">Aluminium Scrap &amp; Recycling</span>
+            <span className="brand-tag">Aluminium Recovery &amp; Recycling</span>
           </div>
         </Link>
 

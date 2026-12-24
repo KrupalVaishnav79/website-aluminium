@@ -50,10 +50,10 @@ export default function ContactPage() {
               <div>
                 <span className="eyebrow">Partner With Us</span>
                 <h1 className="section-title" style={{ marginTop: '0.6rem', marginBottom: '1rem' }}>
-                  Schedule a Scrap Pickup or Request Alloy Supply
+                  Schedule a Material Pickup or Request Alloy Supply
                 </h1>
                 <p style={{ marginBottom: '1.75rem' }}>
-                  Share your approximate scrap grade, tonnage, and plant location. Our logistics
+                  Share your approximate aluminium grade, tonnage, and plant location. Our logistics
                   desk confirms pickup slots and live LME-linked pricing within 2 business hours.
                 </p>
 
@@ -210,7 +210,7 @@ export default function ContactPage() {
                     <div className="form-grid-2">
                       <div>
                         <label htmlFor="scrapType" className="field-label">
-                          Scrap Grade
+                          Aluminium Grade
                         </label>
                         <select
                           id="scrapType"

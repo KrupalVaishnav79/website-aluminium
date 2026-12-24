@@ -17,12 +17,12 @@ export default function GradesPage() {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Scrap Grades We Collect</span>
+            <span className="eyebrow">Material Grades We Collect</span>
             <h1 className="section-title">
               Transparent grading &amp; competitive spot rates
             </h1>
             <p className="section-subtitle">
-              We procure all industrial and commercial aluminium scrap grades with instant digital
+              We procure all industrial and commercial aluminium grades with instant digital
               weighbridge settlement.
             </p>
           </div>

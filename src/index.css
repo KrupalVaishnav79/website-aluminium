@@ -46,22 +46,22 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  /* Pure CSS multi-shade diagonal metallic silver gradient */
-  background-color: #c8cdd3;
+  /* Pure CSS multi-shade shiny diagonal metallic silver gradient */
+  background-color: #d7dce2;
   background-image:
-    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
-    radial-gradient(circle at 82% 85%, rgba(255, 255, 255, 0.45) 0%, transparent 50%),
+    radial-gradient(circle at 16% 10%, rgba(255, 255, 255, 0.82) 0%, transparent 42%),
+    radial-gradient(circle at 84% 86%, rgba(255, 255, 255, 0.72) 0%, transparent 46%),
     linear-gradient(
       135deg,
-      #8b929a 0%,
-      #b9bfc6 14%,
-      #eef1f4 26%,
-      #c5cbd1 39%,
-      #8e959d 54%,
-      #b7bec5 68%,
-      #f2f4f7 82%,
-      #9ca3ab 94%,
-      #b8bfc6 100%
+      #959da6 0%,
+      #d0d6dc 12%,
+      #ffffff 23%,
+      #d4dae0 35%,
+      #9aa2ab 49%,
+      #cfd5dc 62%,
+      #ffffff 76%,
+      #aeb6bf 89%,
+      #e6eaef 100%
     );
   background-attachment: fixed;
   min-height: 100vh;

@@ -45,14 +45,14 @@ export default function AboutPage() {
                 Engineering Circular Aluminium for Modern Industry.
               </h1>
               <p className="hero-desc">
-                <strong>NECTAR SOLUTIONS LLP</strong> is an industrial aluminium scrap collection,
+                <strong>NECTAR SOLUTIONS LLP</strong> is an industrial aluminium collection,
                 sorting, and secondary smelting enterprise built on a simple conviction: aluminium is
                 infinitely recyclable—and industrial waste deserves precision engineering, not landfills.
               </p>
               <p style={{ marginBottom: '1.75rem', color: 'var(--ink-secondary)' }}>
                 Partnering with extrusion plants, automotive die-casters, cable manufacturers, and
-                scrap aggregators across India, we bridge the gap between factory-floor scrap
-                generation and certified alloy ingot supply.
+                industrial suppliers across India, we bridge the gap between factory-floor
+                by-products and certified alloy ingot supply.
               </p>
               <div className="hero-cta-row" style={{ marginBottom: 0 }}>
                 <Link to="/process" className="btn btn-primary">
@@ -109,8 +109,8 @@ export default function AboutPage() {
                 India’s Most Trusted Closed-Loop Aluminium Partner
               </h3>
               <p style={{ fontSize: '1rem', lineHeight: 1.7 }}>
-                To build a zero-waste industrial metal ecosystem where every tonne of aluminium
-                scrap—whether extrusion offcuts, cast auto parts, or post-consumer cans—is
+                To build a zero-waste industrial metal ecosystem where every tonne of recyclable
+                aluminium—whether extrusion offcuts, cast auto parts, or post-consumer cans—is
                 efficiently recovered, refined, and returned to manufacturing with full chemical
                 traceability and minimal carbon footprint.
               </p>
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 Speed, Purity &amp; Fair Value in Every Batch
               </h3>
               <p style={{ fontSize: '1rem', lineHeight: 1.7 }}>
-                To deliver 24–48 hour doorstep scrap collection, transparent digital weighbridge
+                To deliver 24–48 hour doorstep material collection, transparent digital weighbridge
                 settlements, and induction-refined ADC12, LM6, and 6063 alloys—helping our clients
                 reduce raw material costs while achieving measurable ESG and EPR targets.
               </p>

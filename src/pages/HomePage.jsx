@@ -28,17 +28,17 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">NECTAR SOLUTIONS LLP</span>
             <h1 className="hero-title">
-              Turning Aluminium Scrap Into Precision Ingots.
+              Turning Aluminium Waste Into Precision Ingots.
             </h1>
             <p className="hero-desc">
-              We collect industrial aluminium waste, extrusion offcuts, and post-consumer scrap
+              We collect industrial aluminium waste, extrusion offcuts, and post-consumer aluminium
               across India—refining every batch into spectro-certified ingots and billets with
               95% less energy than primary smelting.
             </p>
 
             <div className="hero-cta-row">
               <Link to="/contact" className="btn btn-primary" id="hero-quote-btn">
-                Schedule Scrap Pickup
+                Schedule Material Pickup
                 <ArrowRight size={17} />
               </Link>
               <Link to="/grades" className="btn btn-secondary" id="hero-sim-btn">
@@ -57,7 +57,7 @@ export default function HomePage() {
               </div>
               <div className="stat-box">
                 <div className="stat-value">24–48 hr</div>
-                <div className="stat-label">Doorstep Scrap Pickup</div>
+                <div className="stat-label">Doorstep Pickup</div>
               </div>
             </div>
           </div>

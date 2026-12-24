@@ -15,7 +15,7 @@ export default function ProcessPage() {
           <div className="section-header">
             <span className="eyebrow">Closed-Loop Process</span>
             <h1 className="section-title">
-              From factory floor scrap to certified molten metal
+              From factory floor waste to certified molten metal
             </h1>
             <p className="section-subtitle">
               Every kilogram of aluminium waste is weighed, spectro-verified, smelted, and recast

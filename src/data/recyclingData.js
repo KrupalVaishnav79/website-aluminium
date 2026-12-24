@@ -2,13 +2,13 @@ export const LIFECYCLE_STAGES = [
   {
     id: 'collection',
     step: '01',
-    title: 'Doorstep Scrap Collection & Weighbridge',
+    title: 'Doorstep Material Collection & Weighbridge',
     shortDesc: 'Dedicated fleet pickup from factories, extrusion plants, and dealers with digital weighbridge slips.',
     fullDesc:
       'NECTAR SOLUTIONS LLP dispatches GPS-tracked collection vehicles directly to your plant or yard. Every load is weighed on calibrated electronic weighbridges with instant digital documentation and transparent grade grading.',
     metrics: ['24–48 hr Pan-India Pickup', 'Digital Weighbridge Slip', 'Zero Middlemen'],
     image: '/images/scrap-collection.jpg',
-    imageAlt: 'Compressed aluminium scrap bales and sorted extrusion offcuts at NECTAR SOLUTIONS LLP yard',
+    imageAlt: 'Compressed aluminium bales and sorted extrusion offcuts at NECTAR SOLUTIONS LLP yard',
   },
   {
     id: 'sorting',
@@ -16,10 +16,10 @@ export const LIFECYCLE_STAGES = [
     title: 'Eddy-Current & Spectro Sorting',
     shortDesc: 'Precision alloy segregation, de-coating, and magnetic separation for maximum purity.',
     fullDesc:
-      'Incoming scrap undergoes multi-stage eddy-current separation, magnetic ferrous removal, and handheld XRF / OES spectrometer verification so 6063, ADC12, and EC-grade aluminium never cross-contaminate.',
+      'Incoming aluminium waste undergoes multi-stage eddy-current separation, magnetic ferrous removal, and handheld XRF / OES spectrometer verification so 6063, ADC12, and EC-grade aluminium never cross-contaminate.',
     metrics: ['99.4% Alloy Purity', 'OES Spectro Verified', 'Moisture & Oil Pre-Clean'],
     image: '/images/scrap-collection.jpg',
-    imageAlt: 'Sorted industrial aluminium profiles and baled scrap ready for smelting',
+    imageAlt: 'Sorted industrial aluminium profiles and baled feedstock ready for smelting',
   },
   {
     id: 'smelting',
@@ -27,7 +27,7 @@ export const LIFECYCLE_STAGES = [
     title: 'Induction Smelting & Degassing',
     shortDesc: 'Energy-efficient induction furnaces with rotary degassing and ceramic foam filtration.',
     fullDesc:
-      'Sorted scrap is melted in low-emission induction furnaces using 95% less energy than primary bauxite smelting. Rotary argon degassing and flux refining remove hydrogen porosity and oxides.',
+      'Sorted aluminium feedstock is melted in low-emission induction furnaces using 95% less energy than primary bauxite smelting. Rotary argon degassing and flux refining remove hydrogen porosity and oxides.',
     metrics: ['95% Energy Saved', 'Argon Rotary Degassing', 'Low-Dross Recovery'],
     image: '/images/furnace-smelting.jpg',
     imageAlt: 'Molten silver aluminium pouring from induction furnace into ingot casting molds',
@@ -74,12 +74,12 @@ export const SCRAP_GRADES = [
     co2PerKg: 11.8,
     outputAlloy: 'EC Ingots & De-ox',
     turnaround: '24 Hours',
-    description: 'Unalloyed electrical conductor wire, ACSR stripped strands, and busbar scrap.',
+    description: 'Unalloyed electrical conductor wire, ACSR stripped strands, and busbar offcuts.',
   },
   {
     id: 'taint-tabor',
     code: 'ISRI: TAINT TABOR',
-    name: 'Mixed Sheet & Utensil Scrap',
+    name: 'Mixed Sheet & Utensil Material',
     yieldPct: 87.5,
     co2PerKg: 10.2,
     outputAlloy: 'LM6 / Commercial Ingots',
@@ -110,7 +110,7 @@ export const SCRAP_GRADES = [
 
 export const FACILITY_HIGHLIGHTS = [
   {
-    title: 'High-Capacity Scrap Yard & Baling',
+    title: 'High-Capacity Recovery Yard & Baling',
     tag: 'Collection Hub',
     desc: 'Organized bay segregation with hydraulic balers and 60-ton electronic weighbridge.',
     image: '/images/scrap-collection.jpg',
