@@ -256,6 +256,36 @@ export default function HomePage() {
               </Link>
             </article>
           </div>
+
+          <div className="facility-grid editorial-slide" style={{ marginTop: '2rem' }}>
+            <article className="metal-card facility-card">
+              <div className="facility-img">
+                <img src="/images/scrap-collection.jpg" alt="Sorted aluminium feedstock and baling yard" />
+              </div>
+              <div className="facility-body">
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>COLLECTION HUB</span>
+                <h3 style={{ fontSize: '1.12rem' }}>Organized Sorting &amp; Baling</h3>
+              </div>
+            </article>
+            <article className="metal-card facility-card">
+              <div className="facility-img">
+                <img src="/images/furnace-smelting.jpg" alt="Solar-powered induction smelting and casting line" />
+              </div>
+              <div className="facility-body">
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>100% SOLAR SMELTING</span>
+                <h3 style={{ fontSize: '1.12rem' }}>Induction Melting &amp; Refining</h3>
+              </div>
+            </article>
+            <article className="metal-card facility-card">
+              <div className="facility-img">
+                <img src="/images/alloy-billets.jpg" alt="Spectro-certified aluminium billets and ingots" />
+              </div>
+              <div className="facility-body">
+                <span className="mono" style={{ fontSize: '0.74rem', fontWeight: 700 }}>QUALITY DISPATCH</span>
+                <h3 style={{ fontSize: '1.12rem' }}>Certified Ingots &amp; Billets</h3>
+              </div>
+            </article>
+          </div>
         </div>
       </section>
 
