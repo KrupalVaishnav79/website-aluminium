@@ -47,59 +47,96 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
-  /* High-gloss polished multi-shade metallic aluminium gradient */
-  background-color: #dce2e8;
+  /* Shimmering brushed multi-shade aluminium metal surface */
+  background-color: #d8dee5;
   background-image:
-    radial-gradient(ellipse 65% 45% at 15% 10%, rgba(255, 255, 255, 0.95) 0%, transparent 60%),
-    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(255, 255, 255, 0.9) 0%, transparent 60%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.06) 0px,
+      rgba(255, 255, 255, 0.06) 1px,
+      rgba(15, 23, 42, 0.025) 1px,
+      rgba(15, 23, 42, 0.025) 2px
+    ),
+    radial-gradient(ellipse 60% 45% at 15% 10%, rgba(255, 255, 255, 0.96) 0%, transparent 58%),
+    radial-gradient(ellipse 55% 45% at 85% 85%, rgba(255, 255, 255, 0.92) 0%, transparent 58%),
     linear-gradient(
       128deg,
-      #7c8590 0%,
-      #b5bec8 9%,
+      #78828d 0%,
+      #b9c2cc 9%,
       #ffffff 17%,
-      #eef2f6 22%,
-      #9aa3ae 31%,
-      #d8dfe6 40%,
+      #edf2f7 22%,
+      #959fa9 31%,
+      #dae1e8 40%,
       #ffffff 48%,
-      #f3f6f9 53%,
-      #858e99 63%,
-      #cad2db 72%,
+      #f2f5f9 53%,
+      #818b96 63%,
+      #ccd4dd 72%,
       #ffffff 81%,
-      #eef2f7 86%,
-      #96a0ab 94%,
-      #e2e8ef 100%
+      #eef3f8 86%,
+      #929ca7 94%,
+      #e4eaf0 100%
     );
   background-attachment: fixed;
   min-height: 100vh;
 }
 
-/* Animated glossy light-sweep across the metallic surface */
+/* Primary animated aluminium specular light sweep */
 body::before {
   content: '';
   position: fixed;
-  inset: -40%;
+  inset: -45%;
   pointer-events: none;
   z-index: -1;
   background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.42) 47%,
-    rgba(255, 255, 255, 0.72) 50%,
-    rgba(255, 255, 255, 0.42) 53%,
-    transparent 65%
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.45) 46%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.45) 54%,
+    transparent 66%
   );
-  animation: metalGlintSweep 9s ease-in-out infinite;
+  animation: metalGlintSweep 7.5s ease-in-out infinite;
+}
+
+/* Secondary counter-glint for authentic brushed-metal shimmer */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -45%;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(
+    142deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.32) 48%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(255, 255, 255, 0.32) 52%,
+    transparent 60%
+  );
+  animation: metalGlintReverse 11s ease-in-out infinite;
 }
 
 @keyframes metalGlintSweep {
   0% {
-    transform: translateX(-25%) translateY(-10%);
+    transform: translateX(-28%) translateY(-12%);
   }
   50% {
-    transform: translateX(25%) translateY(10%);
+    transform: translateX(28%) translateY(12%);
   }
   100% {
-    transform: translateX(-25%) translateY(-10%);
+    transform: translateX(-28%) translateY(-12%);
+  }
+}
+
+@keyframes metalGlintReverse {
+  0% {
+    transform: translateX(22%) translateY(-8%);
+  }
+  50% {
+    transform: translateX(-22%) translateY(8%);
+  }
+  100% {
+    transform: translateX(22%) translateY(-8%);
   }
 }
 
@@ -1335,6 +1372,215 @@ textarea {
   .whatsapp-float-label {
     display: none;
   }
+}
+
+/* Interactive Periodic Table 13 Al Aluminium Widget */
+.al-playground {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .al-playground {
+    grid-template-columns: 310px 1fr;
+    gap: 2.25rem;
+  }
+}
+
+.al-element-tile {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  border-radius: 22px;
+  cursor: pointer;
+  user-select: none;
+  border: 1.5px solid rgba(10, 13, 16, 0.28);
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #dfe5ec 28%,
+    #ffffff 50%,
+    #c6cfd8 76%,
+    #f8fafc 100%
+  );
+  box-shadow:
+    0 22px 44px -16px rgba(10, 13, 16, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 270px;
+}
+
+.al-element-tile:hover {
+  box-shadow:
+    0 28px 54px -16px rgba(10, 13, 16, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 1);
+}
+
+.al-tile-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 75%
+  );
+  animation: tileGlint 0.75s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes tileGlint {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+.al-tile-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.al-atomic-num {
+  font-size: 1.55rem;
+  line-height: 1;
+}
+
+.al-atomic-mass {
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.al-symbol-wrap {
+  margin-block: 1.15rem;
+}
+
+.al-symbol {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink-primary);
+}
+
+.al-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 0.35rem;
+}
+
+.al-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-top: 0.15rem;
+}
+
+.al-tap-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.al-details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.al-mode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.al-mode-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.al-mode-tab.active {
+  background: var(--ink-primary);
+  color: #ffffff;
+  border-color: var(--ink-primary);
+}
+
+.al-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.al-fact-box {
+  padding: 1.05rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--border-machined);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.al-fact-key {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.al-fact-val {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Green Solar Highlight Banner */
+.green-solar-banner {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .green-solar-banner {
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 2.25rem;
+  }
+}
+
+.green-solar-badges {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

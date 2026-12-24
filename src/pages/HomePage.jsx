@@ -4,18 +4,21 @@ import {
   Compass,
   Factory,
   Layers,
+  Leaf,
   MessageCircle,
   ShieldCheck,
+  Sun,
 } from 'lucide-react';
+import AluminiumElementCard from '../components/AluminiumElementCard';
 
 const MARQUEE_ITEMS = [
+  '100% GREEN SOLAR POWER',
+  'CLOSE TO ZERO CARBON EMISSIONS',
   '6063 EXTRUSION OFFCUTS',
   'ADC12 DIE-CAST INGOTS',
-  'ISRI TENSE & TAINT TABOR',
   'EC GRADE WIRE & CABLE',
-  'UBC BALED CANS',
   'LM6 / LM24 CERTIFIED ALLOYS',
-  '95% LOWER CARBON FOOTPRINT',
+  'SUSTAINING THE RECYCLABLE ECOSYSTEM',
   'DIGITAL WEIGHBRIDGE & OES LAB',
 ];
 
@@ -28,12 +31,13 @@ export default function HomePage() {
           <div>
             <span className="eyebrow">NECTAR SOLUTIONS LLP</span>
             <h1 className="hero-title">
-              Turning Aluminium Waste Into Precision Ingots.
+              Converting Aluminium Waste Into Precision Ingots.
             </h1>
             <p className="hero-desc">
-              We collect industrial aluminium waste, extrusion offcuts, and post-consumer aluminium
-              across India—refining every batch into spectro-certified ingots and billets with
-              95% less energy than primary smelting.
+              We are converting aluminium waste into certified aluminium ingots using{' '}
+              <strong>100% green solar power</strong>—achieving close to{' '}
+              <strong>zero carbon emissions</strong> while sustaining a circular, recyclable
+              ecosystem.
             </p>
 
             <div className="hero-cta-row">
@@ -48,16 +52,16 @@ export default function HomePage() {
 
             <div className="hero-stats">
               <div className="stat-box">
-                <div className="stat-value">95%</div>
-                <div className="stat-label">Energy Saved vs. Primary</div>
+                <div className="stat-value">100%</div>
+                <div className="stat-label">Green Solar Powered</div>
               </div>
               <div className="stat-box">
                 <div className="stat-value">12,000+ MT</div>
                 <div className="stat-label">Annual Recycling Capacity</div>
               </div>
               <div className="stat-box">
-                <div className="stat-value">99.4%</div>
-                <div className="stat-label">OES Alloy Purity</div>
+                <div className="stat-value">~0 CO₂</div>
+                <div className="stat-label">Near-Zero Carbon Aim</div>
               </div>
             </div>
           </div>
@@ -76,10 +80,10 @@ export default function HomePage() {
                   className="mono"
                   style={{ fontSize: '0.72rem', fontWeight: 700, color: '#4B5563' }}
                 >
-                  CLOSED-LOOP METALLURGY
+                  100% SOLAR REFINING
                 </div>
                 <div style={{ fontWeight: 700, fontSize: '1rem', color: '#0A0D10' }}>
-                  OES Spectro-Tested ADC12, LM6 &amp; 6063
+                  OES Spectro-Tested ADC12, LM6 &amp; 6063 Ingots
                 </div>
               </div>
               <ShieldCheck size={28} color="#0A0D10" />
@@ -100,8 +104,67 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* EXPLORE PAGES OVERVIEW */}
+      {/* HIGHLIGHT: 100% GREEN SOLAR POWER & ZERO CARBON MISSION */}
+      <section className="section" style={{ paddingBottom: '1rem' }}>
+        <div className="container">
+          <div className="metal-panel green-solar-banner">
+            <div>
+              <span className="eyebrow">100% Green Solar &amp; Zero-Carbon Aim</span>
+              <h2
+                className="section-title"
+                style={{ fontSize: 'clamp(1.55rem, 3vw, 2.35rem)', marginTop: '0.6rem', marginBottom: '0.85rem' }}
+              >
+                We are converting Aluminium Waste into Aluminium Ingots with 100% Green Solar Power.
+              </h2>
+              <p style={{ fontSize: '1.02rem', lineHeight: 1.7 }}>
+                <strong>Our aim is to get close to zero carbon emissions</strong> while sustaining
+                the recyclable aluminium ecosystem—replacing fossil-heavy primary smelting with
+                clean solar-powered induction refining.
+              </p>
+            </div>
+
+            <div className="green-solar-badges">
+              <div className="al-fact-box">
+                <Sun size={22} color="#B45309" style={{ marginBottom: '0.45rem' }} />
+                <div className="al-fact-val">100% Solar</div>
+                <div className="al-fact-key" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
+                  Clean Renewable Energy
+                </div>
+              </div>
+              <div className="al-fact-box">
+                <Leaf size={22} color="#047857" style={{ marginBottom: '0.45rem' }} />
+                <div className="al-fact-val">Near-Zero</div>
+                <div className="al-fact-key" style={{ marginTop: '0.2rem', marginBottom: 0 }}>
+                  Carbon Emission Goal
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* INTERACTIVE PERIODIC TABLE: 13 Al ALUMINIUM PLAYGROUND */}
       <section className="section">
+        <div className="container">
+          <div className="section-header">
+            <span className="eyebrow">Interactive Element · Periodic Table</span>
+            <h2 className="section-title">
+              Play with Element 13 — Aluminium (Al)
+            </h2>
+            <p className="section-subtitle">
+              Tap or hover over the brushed-metal <strong>13 Al</strong> Periodic Table tile below
+              to explore its atomic properties, 100% solar recycling advantage, and ingot alloys.
+            </p>
+          </div>
+
+          <div className="metal-panel simulator-panel">
+            <AluminiumElementCard />
+          </div>
+        </div>
+      </section>
+
+      {/* EXPLORE PAGES OVERVIEW */}
+      <section className="section" style={{ paddingTop: '1rem' }}>
         <div className="container">
           <div className="section-header">
             <span className="eyebrow">Explore NECTAR SOLUTIONS LLP</span>
@@ -210,7 +273,7 @@ export default function HomePage() {
             <div style={{ maxWidth: '620px' }}>
               <span className="eyebrow">Connect With NECTAR SOLUTIONS LLP</span>
               <h2 className="section-title" style={{ marginTop: '0.5rem', fontSize: 'clamp(1.5rem, 2.8vw, 2.2rem)' }}>
-                Partner with us for industrial aluminium recycling &amp; alloy supply
+                Partner with us for solar-powered aluminium recycling &amp; ingot supply
               </h2>
             </div>
             <a
