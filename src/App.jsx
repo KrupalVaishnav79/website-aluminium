@@ -7,6 +7,7 @@ import {
   Routes,
   useLocation,
 } from 'react-router-dom';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import Navbar from './components/Navbar';
 import WhatsAppButton from './components/WhatsAppButton';
 import HomePage from './pages/HomePage';
@@ -26,24 +27,83 @@ function ScrollToTop() {
 function Footer() {
   return (
     <footer className="footer">
-      <div className="container footer-inner">
-        <div>
-          <div className="brand-name">NECTAR SOLUTIONS LLP</div>
-          <p style={{ fontSize: '0.86rem', color: '#4B5563' }}>
-            Industrial Aluminium Recovery, Refining &amp; Certified Ingot Supply.
-          </p>
+      <div className="container">
+        <div className="footer-grid">
+          <div className="footer-brand-col">
+            <Link to="/" className="brand" style={{ marginBottom: '0.9rem' }}>
+              <div className="brand-mark" aria-hidden="true">
+                NS
+              </div>
+              <div className="brand-text">
+                <span className="brand-name">NECTAR SOLUTIONS LLP</span>
+                <span className="brand-tag">Aluminium Recovery &amp; Recycling</span>
+              </div>
+            </Link>
+            <p className="footer-desc">
+              Industrial aluminium waste collection, spectro-sorting, and secondary smelting
+              into certified ADC12, LM6, and 6063 alloy ingots &amp; billets with 95% lower
+              energy consumption.
+            </p>
+            <div className="footer-contact-list">
+              <a href="tel:+919904708976" className="footer-contact-item">
+                <Phone size={15} />
+                <span>+91 99047 08976</span>
+              </a>
+              <a href="mailto:trade@nectarsolutionsllp.com" className="footer-contact-item">
+                <Mail size={15} />
+                <span>trade@nectarsolutionsllp.com</span>
+              </a>
+              <div className="footer-contact-item">
+                <MapPin size={15} />
+                <span>Industrial Recycling Hub, Gujarat, India</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col-title">Services</h3>
+            <ul className="footer-links">
+              <li><Link to="/process">Material Collection &amp; Weighbridge</Link></li>
+              <li><Link to="/process">Eddy-Current &amp; Spectro Sorting</Link></li>
+              <li><Link to="/process">Induction Smelting &amp; Refining</Link></li>
+              <li><Link to="/process">Certified Ingot &amp; Billet Casting</Link></li>
+              <li><Link to="/about">EPR &amp; Sustainability Compliance</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col-title">Material Grades</h3>
+            <ul className="footer-links">
+              <li><Link to="/grades">6063 Extrusion Offcuts</Link></li>
+              <li><Link to="/grades">Cast Aluminium &amp; Auto Parts</Link></li>
+              <li><Link to="/grades">EC Grade Cable &amp; Wire</Link></li>
+              <li><Link to="/grades">Mixed Sheet &amp; Utensils</Link></li>
+              <li><Link to="/grades">UBC Cans &amp; CNC Turnings</Link></li>
+            </ul>
+          </div>
+
+          <div className="footer-col">
+            <h3 className="footer-col-title">Company</h3>
+            <ul className="footer-links">
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/about">Vision &amp; Mission</Link></li>
+              <li><Link to="/process">Plant Infrastructure</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
+            </ul>
+          </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1.25rem', fontSize: '0.88rem', fontWeight: 600 }}>
-          <Link to="/">Home</Link>
-          <Link to="/about">About &amp; Vision</Link>
-          <Link to="/process">Process</Link>
-          <Link to="/grades">Material Grades</Link>
-          <Link to="/contact">Contact</Link>
-        </div>
-
-        <div className="mono" style={{ fontSize: '0.78rem', color: '#4B5563' }}>
-          © {new Date().getFullYear()} NECTAR SOLUTIONS LLP.
+        <div className="footer-bottom">
+          <div className="mono" style={{ fontSize: '0.78rem', color: '#4B5563' }}>
+            © {new Date().getFullYear()} NECTAR SOLUTIONS LLP. All rights reserved.
+          </div>
+          <div className="footer-bottom-links">
+            <Link to="/about">Vision &amp; Mission</Link>
+            <Link to="/process">Process</Link>
+            <Link to="/grades">Grades</Link>
+            <Link to="/contact">Contact</Link>
+          </div>
         </div>
       </div>
     </footer>
