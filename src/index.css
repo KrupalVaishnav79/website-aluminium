@@ -332,29 +332,37 @@ textarea {
   color: var(--ink-secondary);
 }
 
-/* Navbar */
+/* Black Navbar matching NECTAR SOLUTIONS LLP Logo */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(241, 245, 249, 0.78);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border-bottom: 1px solid var(--border-machined);
+  background: #050608;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.55);
 }
 
 .navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 74px;
-  gap: 1rem;
+  height: 76px;
+  gap: 0.85rem;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.navbar-logo-img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .brand-mark {
@@ -369,28 +377,30 @@ textarea {
   font-weight: 700;
   font-size: 1.05rem;
   letter-spacing: 0.04em;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 .brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
-  letter-spacing: 0.03em;
-  color: var(--ink-primary);
+  font-size: clamp(0.84rem, 3.2vw, 1.02rem);
+  letter-spacing: 0.04em;
+  color: #f8fafc;
+  white-space: nowrap;
 }
 
 .brand-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: clamp(0.55rem, 2vw, 0.66rem);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--ink-muted);
+  color: #d4af37;
+  white-space: nowrap;
 }
 
 .nav-links {
@@ -402,7 +412,7 @@ textarea {
 .nav-link {
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--ink-secondary);
+  color: rgba(248, 250, 252, 0.82);
   position: relative;
   padding-block: 0.25rem;
   transition: color 0.2s ease;
@@ -415,19 +425,41 @@ textarea {
   bottom: 0;
   width: 100%;
   height: 2px;
-  background: var(--ink-primary);
+  background: #d4af37;
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.25s ease;
 }
 
-.nav-link:hover {
-  color: var(--ink-primary);
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
 }
 
-.nav-link:hover::after {
+.nav-link:hover::after,
+.nav-link.active::after {
   transform: scaleX(1);
   transform-origin: left;
+}
+
+.navbar .nav-contact-btn {
+  background: #ffffff;
+  color: #050608;
+  box-shadow: none;
+}
+
+.navbar .nav-contact-btn:hover {
+  background: #e2e8f0;
+}
+
+.navbar .nav-call-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.navbar .nav-call-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .nav-actions {
@@ -447,8 +479,9 @@ textarea {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   cursor: pointer;
 }
 
@@ -469,8 +502,8 @@ textarea {
   flex-direction: column;
   gap: 0.75rem;
   padding: 1rem 1.25rem 1.5rem;
-  background: rgba(248, 250, 252, 0.95);
-  border-bottom: 1px solid var(--border-machined);
+  background: #080a0e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   animation: slideDown 0.25s ease;
 }
 
@@ -478,15 +511,32 @@ textarea {
   padding: 0.65rem 0.75rem;
   border-radius: 10px;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #f8fafc;
 }
 
 .mobile-drawer a.btn-primary {
-  color: #ffffff;
+  background: #ffffff;
+  color: #050608;
 }
 
 .mobile-drawer a:not(.btn-primary):hover {
-  background: rgba(10, 13, 16, 0.06);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-drawer .mobile-accordion-btn {
+  color: #f8fafc;
+}
+
+.mobile-drawer .mobile-accordion-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mobile-drawer .mobile-accordion-items {
+  border-left-color: rgba(255, 255, 255, 0.22);
+}
+
+.mobile-drawer .mobile-accordion-items a {
+  color: rgba(248, 250, 252, 0.8);
 }
 
 /* Hero */

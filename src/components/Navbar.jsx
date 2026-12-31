@@ -44,12 +44,14 @@ export default function Navbar() {
     <header className="navbar">
       <div className="container navbar-inner">
         <Link to="/" className="brand" aria-label="NECTAR SOLUTIONS LLP Home">
-          <div className="brand-mark" aria-hidden="true">
-            NS
-          </div>
+          <img
+            src="/images/nectar-logo.jpg"
+            alt="NECTAR SOLUTIONS LLP Logo"
+            className="navbar-logo-img"
+          />
           <div className="brand-text">
             <span className="brand-name">NECTAR SOLUTIONS LLP</span>
-            <span className="brand-tag">Aluminium Recovery &amp; Recycling</span>
+            <span className="brand-tag">Strength · Purity · Performance</span>
           </div>
         </Link>
 
